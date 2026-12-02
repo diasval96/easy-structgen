@@ -1,0 +1,54 @@
+#!/usr/bin/env bash
+
+SCRIPT_PATH="${BASH_SOURCE:-$0}"
+SCRIPT_DIR="$(cd -P "$(dirname "$SCRIPT_PATH")" >/dev/null 2>&1 && pwd)"
+
+if [ -d "$SCRIPT_DIR/../lib/sforge" ]; then
+  LIB_DIR="$SCRIPT_DIR/../lib/sforge"
+else
+  LIB_DIR="$SCRIPT_DIR/../lib"
+fi
+
+source "$LIB_DIR/help.sh"
+source "$LIB_DIR/parser.sh"
+source "$LIB_DIR/fs.sh"
+source "$LIB_DIR/struct.sh"
+source "$LIB_DIR/state.sh"
+source "$LIB_DIR/audit.sh"
+
+CMD="${1:-}"
+ARG1="${2:-}"
+ARG2="${3:-}"
+
+case "$CMD" in
+  -h|--help|"") show_help; exit 0 ;;
+  -m|--manual)  show_manual; exit 0 ;;
+esac
+
+if [ "$ARG1" = "is" ]; then
+  cmd_is "$CMD" "$ARG2"
+  exit $?
+fi
+
+case "$CMD" in
+  init)    cmd_init "$ARG1" ;;
+  up)      cmd_up "$ARG1" ;;
+  show)    cmd_show "$ARG1" ;;
+  all)     cmd_all "$ARG1" ;;
+  new)     cmd_new "$ARG1" ;;
+  status)  cmd_status "$ARG1" ;;
+  undo)    cmd_undo "$ARG1" ;;
+  mv)      cmd_mv "$ARG1" "$ARG2" ;;
+  done)    cmd_done "$ARG1" ;;
+  open)    cmd_open "$ARG1" ;;
+  destroy) cmd_destroy "$ARG1" ;;
+  dead)    cmd_dead "$ARG1" ;;
+  *)
+    if command -v "sforge-$CMD" >/dev/null 2>&1; then
+      "sforge-$CMD" "${@:2}"
+    else
+      echo "[forge] Unknown command '$CMD'. Run 'sforge -h'."
+      exit 1
+    fi
+    ;;
+esac
