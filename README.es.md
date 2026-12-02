@@ -30,7 +30,7 @@ Y seamos sinceros: pedirle a un agente de IA que cree 15 carpetas y archivos vac
 Funciona en **Termux (Android), Linux, macOS y Windows (Git Bash)**:
 
 ```bash
-git clone https://github.com
+git clone https://github.com/diasval96/easy-structgen.git
 cd easy-structgen
 ./install.sh
 ```

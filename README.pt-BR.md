@@ -30,7 +30,7 @@ E convenhamos: pedir para um agente de IA criar 15 pastas e arquivos vazios é g
 Funciona no **Termux (Android), Linux, macOS e Windows (Git Bash)**:
 
 ```bash
-git clone https://github.com
+git clone https://github.com/diasval96/easy-structgen.git
 cd easy-structgen
 ./install.sh
 ```

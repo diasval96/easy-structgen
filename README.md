@@ -30,7 +30,7 @@ And let's be honest: asking an AI agent to create 15 empty folders and files was
 Works on **Termux (Android), Linux, macOS, and Windows (Git Bash)**:
 
 ```bash
-git clone https://github.com
+git clone https://github.com/diasval96/easy-structgen.git
 cd easy-structgen
 ./install.sh
 ```
