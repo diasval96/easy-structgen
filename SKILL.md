@@ -10,6 +10,22 @@ description: Deterministic, zero-dependency filesystem scaffolding and refactori
 2. **NEVER use path traversal (`..`):** Paths escaping the workspace (`../`) are strictly blocked.
 3. **Preview before mutating (`--dry-run`):** Always run `sforge up <project>.txt --dry-run` before applying large structural changes.
 
+### Example: Wrong vs. Right (`myapp.txt`)
+
+```text
+# ❌ WRONG (Triggers security block — duplicates myapp/ inside myapp/)
+myapp/ {
+  src/ {
+    index.js
+  }
+}
+
+# ✅ RIGHT (Paths are already relative to myapp/)
+src/ {
+  index.js
+}
+```
+
 ---
 
 ## Standard Agent Workflow
@@ -19,7 +35,6 @@ description: Deterministic, zero-dependency filesystem scaffolding and refactori
 touch myapp.txt
 sforge init myapp.txt
 cat << 'BLUEPRINT' > myapp.txt
-# Application architecture (paths are relative to myapp/) #
 src/ {
   index.js, config.js
   api/ {
