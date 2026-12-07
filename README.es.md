@@ -73,7 +73,8 @@ sforge up myapp.txt
 
 ### Comandos del Día a Día
 
-* `sforge up [proyecto.txt]` — Sincroniza el disco con el `.txt` (`==` renombra, `@` copia archivo)
+* `sforge up [proyecto.txt]` — Sincroniza el disco (`--dry-run` vista previa | `--force` forzar | `==` renombra | `@` copia)
+* `sforge watch [proyecto.txt]` — Vigilancia en vivo protegida contra auto-save y borradores incompletos
 * `sforge show [proyecto]` / `sforge all [proyecto]` — Muestra el árbol limpio (`show` oculta archivos ocultos)
 * `sforge new [proyecto]` — Auditoría semántica (`+` añadido, `=` renombrado, `-` eliminado)
 * `sforge status [proyecto]` — Detecta cambios manuales en disco fuera del `.txt` (`x`)

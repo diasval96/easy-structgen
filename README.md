@@ -73,7 +73,8 @@ sforge up myapp.txt
 
 ### Everyday Commands
 
-* `sforge up [project.txt]` — Sync disk with blueprint (`==` safe rename, `@` file copy)
+* `sforge up [project.txt]` — Sync disk (`--dry-run` preview | `--force` override | `==` rename | `@` copy)
+* `sforge watch [project.txt]` — Live auto-save safe watcher (ignores incomplete drafts * `sforge up [project.txt]` — Sync disk with blueprint (`==` safe rename, `@` file copy) saves snapshots)
 * `sforge show [project]` / `sforge all [project]` — Clean tree view (`show` hides dotfiles)
 * `sforge new [project]` — Semantic audit (`+` added, `=` renamed, `-` removed)
 * `sforge status [project]` — Detect manual edits on disk outside the `.txt` (`x`)
