@@ -4,7 +4,7 @@
 
 **Stop creating folders one by one by hand — or burning AI tokens just to scaffold a project.**
 
-`v2.2.0` • `Pure Shell Script` • `Zero Dependencies` • `MIT License`
+`v2.2.1` • `Pure Shell Script` • `Zero Dependencies` • `MIT License`
 
 *Sketch your project tree in a plain `.txt` blueprint. `sforge` builds, updates, renames, audits, and visualizes everything safely on disk.*
 
@@ -25,7 +25,7 @@ And let's be honest: asking an AI agent to create 15 empty folders and files was
 
 ---
 
-## 🛡️ What's New & Fixed in v2.2.0
+## 🛡️ What's New & Fixed in v2.2.1
 
 * **Why this update was created:** Built directly from real-world usage with AI coding agents (which often duplicate the root project folder inside `.txt` blueprints) and mobile/desktop editors with aggressive auto-save.
 * **Anti-AI Security Guards (`lib/security.sh`):** Blocks redundant root wrappers (`<project>/` inside `<project>.txt` unless `--force` is passed), blocks path traversal (`../`), and prevents running `init` or `dead` on critical system/home directories.

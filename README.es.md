@@ -4,7 +4,7 @@
 
 **Deja de crear carpeta por carpeta a mano — o gastar tokens de IA solo para armar la estructura de un proyecto.**
 
-`v2.2.0` • `Shell Script Puro` • `Cero Dependencias` • `Licencia MIT`
+`v2.2.1` • `Shell Script Puro` • `Cero Dependencias` • `Licencia MIT`
 
 *Dibuja el árbol de tu proyecto en un archivo `.txt` sencillo. `sforge` crea, actualiza, renombra, audita y visualiza todo en disco con seguridad.*
 
@@ -25,7 +25,7 @@ Y seamos sinceros: pedirle a un agente de IA que cree 15 carpetas y archivos vac
 
 ---
 
-## 🛡️ Novedades y Correcciones de la v2.2.0
+## 🛡️ Novedades y Correcciones de la v2.2.1
 
 * **Por qué se creó esta actualización:** Nació del uso real con agentes de IA (que suelen repetir la carpeta raíz dentro del `.txt`) y editores con auto-save que guardan borradores a medio escribir.
 * **Escudo de Seguridad Anti-IA (`lib/security.sh`):** Bloquea carpetas raíz duplicadas (`<proyecto>/` dentro de `<proyecto>.txt`, exigiendo `--force`), bloquea *path traversal* (`../`) e impide ejecutar `init` o `dead` en directorios críticos.

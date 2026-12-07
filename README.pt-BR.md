@@ -4,7 +4,7 @@
 
 **Chega de criar pasta por pasta na mão — ou gastar tokens de IA só para montar a estrutura de um projeto.**
 
-`v2.2.0` • `Shell Script Puro` • `Zero Dependências` • `Licença MIT`
+`v2.2.1` • `Shell Script Puro` • `Zero Dependências` • `Licença MIT`
 
 *Desenhe a árvore do seu projeto em um arquivo `.txt` simples. O `sforge` cria, atualiza, renomeia, audita e visualiza tudo no disco com segurança.*
 
@@ -25,7 +25,7 @@ E convenhamos: pedir para um agente de IA criar 15 pastas e arquivos vazios é g
 
 ---
 
-## 🛡️ Novidades e Correções da v2.2.0
+## 🛡️ Novidades e Correções da v2.2.1
 
 * **Por que esta atualização foi criada:** Nasceu do uso real com agentes de IA (que costumam repetir o nome da pasta raiz dentro do `.txt`) e editores com auto-save automático que salvam arquivos pela metade.
 * **Escudo de Segurança Anti-IA (`lib/security.sh`):** Bloqueia pasta raiz duplicada (`<projeto>/` dentro de `<projeto>.txt`, exigindo `--force`), bloqueia *path traversal* (`../`) e impede rodar `init` ou `dead` em diretórios críticos do sistema.
