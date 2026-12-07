@@ -15,6 +15,8 @@ source "$LIB_DIR/fs.sh"
 source "$LIB_DIR/struct.sh"
 source "$LIB_DIR/state.sh"
 source "$LIB_DIR/audit.sh"
+source "$LIB_DIR/security.sh"
+source "$LIB_DIR/dryrun.sh"
 
 CMD="${1:-}"
 ARG1="${2:-}"
@@ -32,7 +34,8 @@ fi
 
 case "$CMD" in
   init)    cmd_init "$ARG1" ;;
-  up)      cmd_up "$ARG1" ;;
+  up)      cmd_up "$ARG1" "$ARG2" ;;
+  watch)   cmd_watch "$ARG1" ;;
   show)    cmd_show "$ARG1" ;;
   all)     cmd_all "$ARG1" ;;
   new)     cmd_new "$ARG1" ;;

@@ -4,11 +4,11 @@
 
 **Chega de criar pasta por pasta na mão — ou gastar tokens de IA só para montar a estrutura de um projeto.**
 
-`v2.1.0` • `Shell Script Puro` • `Zero Dependências` • `Licença MIT`
+`v2.2.0` • `Shell Script Puro` • `Zero Dependências` • `Licença MIT`
 
 *Desenhe a árvore do seu projeto em um arquivo `.txt` simples. O `sforge` cria, atualiza, renomeia, audita e visualiza tudo no disco com segurança.*
 
-[🇺🇸 English](README.md) • [🇧🇷 Português (pt-BR)](README.pt-BR.md) • [🇪🇸 Español](README.es.md)
+[🇺🇸 English](README.md) • [🇧🇷 Português (pt-BR)](README.pt-BR.md) • [🇪🇸 Español](README.es.md) • [🤖 AI Skill (SKILL.md)](SKILL.md)
 
 </div>
 

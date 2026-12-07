@@ -4,11 +4,11 @@
 
 **Deja de crear carpeta por carpeta a mano — o gastar tokens de IA solo para armar la estructura de un proyecto.**
 
-`v2.1.0` • `Shell Script Puro` • `Cero Dependencias` • `Licencia MIT`
+`v2.2.0` • `Shell Script Puro` • `Cero Dependencias` • `Licencia MIT`
 
 *Dibuja el árbol de tu proyecto en un archivo `.txt` sencillo. `sforge` crea, actualiza, renombra, audita y visualiza todo en disco con seguridad.*
 
-[🇺🇸 English](README.md) • [🇧🇷 Português (pt-BR)](README.pt-BR.md) • [🇪🇸 Español](README.es.md)
+[🇺🇸 English](README.md) • [🇧🇷 Português (pt-BR)](README.pt-BR.md) • [🇪🇸 Español](README.es.md) • [🤖 AI Skill (SKILL.md)](SKILL.md)
 
 </div>
 

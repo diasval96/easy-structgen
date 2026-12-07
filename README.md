@@ -4,11 +4,11 @@
 
 **Stop creating folders one by one by hand — or burning AI tokens just to scaffold a project.**
 
-`v2.1.0` • `Pure Shell Script` • `Zero Dependencies` • `MIT License`
+`v2.2.0` • `Pure Shell Script` • `Zero Dependencies` • `MIT License`
 
 *Sketch your project tree in a plain `.txt` blueprint. `sforge` builds, updates, renames, audits, and visualizes everything safely on disk.*
 
-[🇺🇸 English](README.md) • [🇧🇷 Português (pt-BR)](README.pt-BR.md) • [🇪🇸 Español](README.es.md)
+[🇺🇸 English](README.md) • [🇧🇷 Português (pt-BR)](README.pt-BR.md) • [🇪🇸 Español](README.es.md) • [🤖 AI Skill (SKILL.md)](SKILL.md)
 
 </div>
 

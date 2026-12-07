@@ -164,6 +164,11 @@ parse_blueprint() {
     fi
 
     if [[ "$target_path" =~ [[:space:]] ]]; then
+    if [[ "$target_path" == ".." ]] || [[ "$target_path" == ../* ]] || [[ "$target_path" == */.. ]] || [[ "$target_path" == */../* ]]; then
+      echo "[forge] Security block: path traversal ('..') detected in '$target_path'." >&2
+      return 1
+    fi
+
       echo "[forge] Syntax error on line $line_num: invalid space inside '$target_path'." >&2
       return 1
     fi

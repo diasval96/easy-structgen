@@ -2,7 +2,7 @@
 set -e
 
 PKG_NAME="easy-structgen"
-VERSION="2.1.0"
+VERSION="2.2.0"
 ARCH="all"
 BUILD_DIR="build_pkg"
 

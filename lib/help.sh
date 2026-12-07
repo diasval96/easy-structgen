@@ -2,12 +2,13 @@
 
 show_help() {
   cat << 'HELP_EOF'
-easy-structgen (sforge) v2.1 — Deterministic project structure forge
+easy-structgen (sforge) v2.2 — Deterministic project structure forge
 
 Modeling (operates on <project>.txt):
   sforge init <project.txt>        Initialize empty workspace from .txt blueprint
   sforge init <existing_dir>       Adopt existing project generating .txt & .structure_
-  sforge up [project.txt]          Sync disk with blueprint (== renames, @ copies, + / -)
+  sforge up [project.txt] [flag]   Sync disk (--dry-run preview | --force override)
+  sforge watch [project.txt]       Live auto-save safe watcher with blueprint snapshots
 
 Inspection & Lifecycle (operates on .structure_<project>/):
   sforge show [project]            Clean tree view (hides dotfiles, no trailing /)
@@ -28,7 +29,7 @@ HELP_EOF
 show_manual() {
   cat << 'MAN_EOF'
 ==============================================================================
-  EASY-STRUCTGEN (sforge) v2.1 — TECHNICAL MANUAL & BLUEPRINT SYNTAX
+  EASY-STRUCTGEN (sforge) v2.2 — TECHNICAL MANUAL & BLUEPRINT SYNTAX
 ==============================================================================
 
 1. WORKFLOW TIP

@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 
 cmd_init() {
+  _check_critical_dir "${1:-}" || return 1
   local target="${1%/}"
   if [ -z "$target" ]; then
     echo "[forge] Error: provide a .txt blueprint or an existing directory."
@@ -172,6 +173,7 @@ _apply_moves_and_clean_txt() {
 }
 
 cmd_up() {
+  local force_flag="${2:-}"
   local meta_file
   meta_file="$(_resolve_up_meta "${1:-}")"
   if [ -z "$meta_file" ] || [ ! -f "$meta_file" ]; then
@@ -193,6 +195,8 @@ cmd_up() {
     return 0
   fi
 
+  _check_redundant_root "$PROJECT_NAME" "$(basename "$BLUEPRINT_FILE")" "$parsed" "$force_flag" || return 1
+  if [ "$force_flag" = "--dry-run" ]; then run_dry_preview "$PROJECT_NAME" "$state_file" "$parsed"; return 0; fi
   local changed=0
   if _apply_moves_and_clean_txt "$BLUEPRINT_FILE" "$PROJECT_DIR" "$state_file" "$parsed"; then
     changed=1
@@ -531,6 +535,7 @@ cmd_destroy() {
 }
 
 cmd_dead() {
+  _check_critical_dir "${1:-}" || return 1
   local meta_file
   meta_file="$(_resolve_struct_meta "${1:-}")"
   [ -z "$meta_file" ] || [ ! -f "$meta_file" ] && echo "[forge] Structure not found." && return 1
@@ -544,4 +549,89 @@ cmd_dead() {
   else
     echo "[forge] Aborted."
   fi
+}
+
+cmd_watch() {
+  local meta_file
+  meta_file="$(_resolve_up_meta "${1:-}")"
+  if [ -z "$meta_file" ] || [ ! -f "$meta_file" ]; then
+    echo "[forge] No active session found. Run 'sforge init <project.txt>' first."
+    return 1
+  fi
+
+  source "$meta_file"
+  local struct_dir state_file base_dir
+  struct_dir="$(dirname "$meta_file")"
+  state_file="$struct_dir/state.db"
+  base_dir="$(dirname "$BLUEPRINT_FILE")"
+  mkdir -p "$struct_dir/autosave"
+
+  echo "[watch] Watching '$(basename "$BLUEPRINT_FILE")' (auto-save safe mode). Press Ctrl+C to stop."
+  local last_sum
+  last_sum="$(cksum "$BLUEPRINT_FILE" 2>/dev/null | awk '{print $1":"$2}')"
+  local last_msg=""
+
+  while true; do
+    sleep 1
+    [ ! -f "$BLUEPRINT_FILE" ] && continue
+
+    local cur_sum
+    cur_sum="$(cksum "$BLUEPRINT_FILE" 2>/dev/null | awk '{print $1":"$2}')"
+    [ "$cur_sum" = "$last_sum" ] && continue
+
+    # Debounce: wait 2s to ensure editor finished writing
+    sleep 2
+    local stable_sum
+    stable_sum="$(cksum "$BLUEPRINT_FILE" 2>/dev/null | awk '{print $1":"$2}')"
+    [ "$stable_sum" != "$cur_sum" ] && continue
+
+    # 1. Silent syntax check (blocks half-typed { or # during auto-save)
+    local parsed
+    if ! parsed="$(parse_blueprint "$BLUEPRINT_FILE" "$base_dir" 2>/dev/null)"; then
+      if [ "$last_msg" != "syntax" ]; then
+        echo "[watch] Draft in progress (waiting for valid syntax)..."
+        last_msg="syntax"
+      fi
+      last_sum="$stable_sum"
+      continue
+    fi
+
+    [ -z "$parsed" ] && last_sum="$stable_sum" && continue
+
+    # 2. Security check (redundant root / path traversal)
+    if ! _check_redundant_root "$PROJECT_NAME" "$(basename "$BLUEPRINT_FILE")" "$parsed" "" 2>/dev/null; then
+      if [ "$last_msg" != "security" ]; then
+        echo "[watch] Paused: security rule triggered (redundant root or invalid path)."
+        last_msg="security"
+      fi
+      last_sum="$stable_sum"
+      continue
+    fi
+
+    # 3. Anti-accident guard: pause if >1 active items would be deleted at once
+    local del_count=0
+    while IFS='|' read -r status kind rel_path extra; do
+      [ -z "$rel_path" ] && continue
+      if [ "$status" = "ACTIVE" ] || [ "$status" = "NEW" ]; then
+        if ! echo "$parsed" | grep -Eq "^(DIR|FILE|COPY)\|$rel_path\|" && ! { [ "$kind" = "DIR" ] && echo "$parsed" | grep -q "|${rel_path}/"; }; then
+          del_count=$((del_count + 1))
+        fi
+      fi
+    done < "$state_file"
+
+    if [ "$del_count" -gt 1 ]; then
+      echo "[watch] Safety pause: $del_count items removed at once. Run 'sforge up' manually to confirm."
+      last_sum="$stable_sum"
+      last_msg="del"
+      continue
+    fi
+
+    # 4. Save timestamped blueprint snapshot (keep last 10) & sync
+    cp "$BLUEPRINT_FILE" "$struct_dir/autosave/$(date +%Y%m%d_%H%M%S)_$(basename "$BLUEPRINT_FILE")"
+    ls -1t "$struct_dir/autosave/" 2>/dev/null | tail -n +11 | xargs -r -I{} rm -f "$struct_dir/autosave/{}"
+
+    last_sum="$stable_sum"
+    last_msg=""
+    cmd_up "$BLUEPRINT_FILE"
+  done
 }
