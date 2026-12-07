@@ -25,6 +25,15 @@ E convenhamos: pedir para um agente de IA criar 15 pastas e arquivos vazios é g
 
 ---
 
+## 🛡️ Novidades e Correções da v2.2.0
+
+* **Por que esta atualização foi criada:** Nasceu do uso real com agentes de IA (que costumam repetir o nome da pasta raiz dentro do `.txt`) e editores com auto-save automático que salvam arquivos pela metade.
+* **Escudo de Segurança Anti-IA (`lib/security.sh`):** Bloqueia pasta raiz duplicada (`<projeto>/` dentro de `<projeto>.txt`, exigindo `--force`), bloqueia *path traversal* (`../`) e impede rodar `init` ou `dead` em diretórios críticos do sistema.
+* **Pré-visualização Segura (`sforge up --dry-run`):** Permite a humanos e IAs simular criações (`+`), renomeações (`=`) e exclusões (`-`) antes de alterar o disco.
+* **Monitoramento Blindado contra Auto-Save (`sforge watch`):** Ignora auto-saves sem mudança real (`cksum`), aguarda estabilidade de digitação (2s), pausa em blocos `{` ou `#` abertos, trava exclusões em lote acidentais e guarda snapshots em `.structure_<projeto>/autosave/`.
+
+---
+
 ## ⚡ Instalação Universal
 
 Funciona no **Termux (Android), Linux, macOS e Windows (Git Bash)**:

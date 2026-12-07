@@ -25,6 +25,15 @@ And let's be honest: asking an AI agent to create 15 empty folders and files was
 
 ---
 
+## 🛡️ What's New & Fixed in v2.2.0
+
+* **Why this update was created:** Built directly from real-world usage with AI coding agents (which often duplicate the root project folder inside `.txt` blueprints) and mobile/desktop editors with aggressive auto-save.
+* **Anti-AI Security Guards (`lib/security.sh`):** Blocks redundant root wrappers (`<project>/` inside `<project>.txt` unless `--force` is passed), blocks path traversal (`../`), and prevents running `init` or `dead` on critical system/home directories.
+* **Safe Dry-Run (`sforge up --dry-run`):** Lets humans and AI agents preview additions (`+`), renames (`=`), and deletions (`-`) before touching the disk.
+* **Auto-Save Safe Watcher (`sforge watch`):** Ignores unchanged auto-saves via `cksum`, waits for typing stability (2s debounce), pauses on half-typed `{` or `#` blocks, blocks accidental batch deletions, and keeps timestamped snapshots in `.structure_<project>/autosave/`.
+
+---
+
 ## ⚡ Universal Installation
 
 Works on **Termux (Android), Linux, macOS, and Windows (Git Bash)**:

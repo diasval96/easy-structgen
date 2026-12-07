@@ -25,6 +25,15 @@ Y seamos sinceros: pedirle a un agente de IA que cree 15 carpetas y archivos vac
 
 ---
 
+## 🛡️ Novedades y Correcciones de la v2.2.0
+
+* **Por qué se creó esta actualización:** Nació del uso real con agentes de IA (que suelen repetir la carpeta raíz dentro del `.txt`) y editores con auto-save que guardan borradores a medio escribir.
+* **Escudo de Seguridad Anti-IA (`lib/security.sh`):** Bloquea carpetas raíz duplicadas (`<proyecto>/` dentro de `<proyecto>.txt`, exigiendo `--force`), bloquea *path traversal* (`../`) e impide ejecutar `init` o `dead` en directorios críticos.
+* **Vista Previa Segura (`sforge up --dry-run`):** Permite previsualizar cambios (`+`, `=`, `-`) antes de tocar el disco.
+* **Vigilancia Protegida contra Auto-Save (`sforge watch`):** Ignora auto-saves sin cambios reales (`cksum`), espera estabilidad de escritura (2s), pausa en bloques `{` o `#` sin cerrar, frena borrados masivos accidentales y guarda copias en `.structure_<proyecto>/autosave/`.
+
+---
+
 ## ⚡ Instalación Universal
 
 Funciona en **Termux (Android), Linux, macOS y Windows (Git Bash)**:
